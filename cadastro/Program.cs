@@ -69,6 +69,7 @@ app.MapGet("/vetor/funcionario/{nome}", (string nome) => {
   Funcionario funcionario = new Funcionario();
 
   funcionario.Nome = nome;
+  funcionario.Idade = 45;
 
   funcionarios[contador] = funcionario;
   contador++;
@@ -83,12 +84,23 @@ app.MapGet("/vetor/funcionario/{nome}", (string nome) => {
 app.MapGet("/vetor/funcionarios", () =>{
   //Funcionario funcionariosCadastrado = new Funcionario();
 for(int i = 0; i < contador; i++){
-  Console.WriteLine("funcionário: "+ funcionarios[i].Nome);
+  Console.WriteLine("funcionário - Nome: "+ funcionarios[i].Nome);
+  Console.WriteLine("funcionário - Idade: "+ funcionarios[i].Idade);
    /*return Results.Ok(new {
         funcionarios[i]
         }
       );*/
 }
+});
+app.MapGet("/vetor/funcionarios/json", () =>{
+
+  Funcionario[] funcionarios_cadastrados = new Funcionario[contador];
+  for(int i = 0; i < contador; i++){
+  funcionarios_cadastrados[i] = funcionarios[i];
+}
+return Results.Ok(new {
+        funcionarios_cadastrados
+});
 });
 
 app.Run();
